@@ -147,18 +147,22 @@ footer{text-align:center;color:#8a8a92;font-size:11px;margin-top:26px}
 <div class="card"><h3>04 · Customer first</h3><p>Be proactive: offer app-booking guidance, give clear ETAs and make timely callbacks when needed.</p></div>
 </div><div class="note"><strong>Golden rule:</strong> Never confirm a cancellation, dispatch, driver assignment or ETA until the system does.</div>
 </section>
+<section id="results" class="content-section" style="display:none"><div class="section-head"><div><h2>Search results</h2><p>Matches from all six cases. Press a case name to open it.</p></div></div><div class="cards" id="results-list"></div></section>
 <div class="empty" id="empty">No matching guide content found. Try another keyword.</div>
 <footer>FREENOW DISPATCHER SPAIN &amp; IRELAND · GUIDE 01 · BOOKING &amp; REQUESTS</footer>
 </main></div>
 <script>
 const navButtons=[...document.querySelectorAll('.navbtn')],sections=[...document.querySelectorAll('.content-section')];
-function showSection(id){sections.forEach(s=>s.style.display=s.id===id?'block':'none');navButtons.forEach(b=>b.classList.toggle('active',id==='overview'?b.dataset.target==='overview':b.dataset.target==='booking-index'));document.getElementById('search').value='';applyFilters();window.scrollTo({top:0,behavior:'smooth'});}
+let cur='overview';function showSection(id){cur=id;sections.forEach(s=>s.style.display=s.id===id?'block':'none');navButtons.forEach(b=>b.classList.toggle('active',id==='overview'?b.dataset.target==='overview':b.dataset.target==='booking-index'));document.getElementById('search').value='';applyFilters();window.scrollTo({top:0,behavior:'smooth'});}
 navButtons.forEach(b=>b.addEventListener('click',()=>showSection(b.dataset.target)));
 document.querySelectorAll('[data-target]').forEach(b=>{if(!b.classList.contains('navbtn'))b.addEventListener('click',()=>showSection(b.dataset.target));});
-function applyFilters(){const q=document.getElementById('search').value.toLowerCase(),lang=document.getElementById('language').value;let count=0;
-document.querySelectorAll('.content-section').forEach(sec=>{if(sec.style.display==='none')return;sec.querySelectorAll('.searchable').forEach(card=>{const match=card.innerText.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)count++;});});
-document.querySelectorAll('.script.en').forEach(el=>el.style.display=lang==='es'?'none':'');document.querySelectorAll('.script.es').forEach(el=>el.style.display=lang==='en'?'none':'');
-document.getElementById('empty').style.display=(q&&count===0)?'block':'none';}
+function applyFilters(){const q=document.getElementById('search').value.trim().toLowerCase(),lang=document.getElementById('language').value,empty=document.getElementById('empty');
+if(q){const list=document.getElementById('results-list');list.innerHTML='';let count=0;
+document.querySelectorAll('.content-section:not(#overview):not(#booking-index):not(#results)').forEach(sec=>{const title=sec.querySelector('.section-head h2').textContent;
+sec.querySelectorAll('.searchable,.step').forEach(card=>{if(card.textContent.toLowerCase().includes(q)){const c=card.cloneNode(true);c.style.display='';const tag=document.createElement('button');tag.type='button';tag.className='back-guide';tag.textContent=title+' →';tag.onclick=()=>showSection(sec.id);const w=document.createElement('div');w.append(tag,c);list.append(w);count++;}});});
+sections.forEach(s=>s.style.display=s.id==='results'?'block':'none');empty.style.display=count?'none':'block';}
+else{empty.style.display='none';sections.forEach(s=>s.style.display=s.id===cur?'block':'none');}
+document.querySelectorAll('.script.en').forEach(el=>el.style.display=lang==='es'?'none':'');document.querySelectorAll('.script.es').forEach(el=>el.style.display=lang==='en'?'none':'');}
 document.getElementById('search').addEventListener('input',applyFilters);document.getElementById('language').addEventListener('change',applyFilters);
 document.getElementById('market').addEventListener('change',e=>{const v=e.target.value;document.querySelectorAll('[data-market]').forEach(el=>el.style.display=(v==='all'||el.dataset.market===v)?'':'none');});
 sections.forEach(s=>s.style.display=s.id==='overview'?'block':'none');
