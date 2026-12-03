@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freenow Dispatcher Spain & Ireland | Guide 01 — Booking & Requests</title>
+<style>
+:root{--red:#b5122b;--red2:#d92745;--ink:#24232a;--muted:#70717a;--bg:#f5f6f8;--line:#e8e8ec;--soft:#fff0f2;--nav:#fff;--shadow:0 12px 34px rgba(35,24,29,.08);--card:#fff;--script:#fafafb;--ink2:#45454d;--h1:#a80e27;--h2:#c51b37;--h3:#e04459}
+[data-theme=ocean]{--red:#0b5cad;--red2:#1976d2;--soft:#e8f2fc;--h1:#07407a;--h2:#0b5cad;--h3:#3b8fe0}
+[data-theme=forest]{--red:#1b7a4a;--red2:#2a9a62;--soft:#e7f5ed;--h1:#0f5a34;--h2:#1b7a4a;--h3:#3fa874}
+[data-theme=violet]{--red:#6a3fb5;--red2:#8257d0;--soft:#f0eafa;--h1:#4b2a8a;--h2:#6a3fb5;--h3:#9370d8}
+[data-theme=dark]{color-scheme:dark;--bg:#14121a;--card:#1f1c28;--nav:#1f1c28;--ink:#f1eef6;--ink2:#d6d1e0;--muted:#a49db5;--line:#322d40;--soft:#3a1d27;--script:#272333;--red:#ff6a85;--red2:#ff6a85;--h1:#4a0d1b;--h2:#7a1229;--h3:#a8283f;--shadow:0 12px 34px rgba(0,0,0,.4)}
+.themes{position:relative;z-index:1;display:flex;align-items:center;gap:9px;margin-bottom:18px;font-size:12px;font-weight:700;letter-spacing:.1em}
+.themes button{width:24px;height:24px;border-radius:50%;border:2px solid #ffffffaa;padding:0;cursor:pointer}
+.themes button[aria-pressed=true]{box-shadow:0 0 0 2px #fff;border-color:#fff}
+.themes button:focus-visible,.navbtn:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,var(--h1),var(--h2) 62%,var(--h3));color:#fff;padding:26px clamp(18px,5vw,64px) 30px;position:relative;overflow:hidden}
+header:after{content:"FREENOW";position:absolute;right:-10px;bottom:-44px;font-size:clamp(90px,17vw,220px);font-weight:900;letter-spacing:-.09em;color:rgba(255,255,255,.075);pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1}.brand{font-size:21px;font-weight:900;letter-spacing:.04em}.brand small{display:block;font-size:10px;letter-spacing:.2em;font-weight:700;opacity:.8}
+.pill{border:1px solid #ffffff66;border-radius:99px;padding:7px 12px;font-size:12px;background:#ffffff14}
+.hero{position:relative;z-index:1;margin-top:32px;max-width:760px}.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;opacity:.82}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.06;margin:9px 0 12px;letter-spacing:-.04em}.hero p{max-width:620px;color:#ffe8ec;margin:0}
+.shell{max-width:1440px;margin:auto;padding:24px clamp(14px,3vw,38px) 56px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+aside{background:var(--nav);border:1px solid var(--line);border-radius:18px;padding:17px;height:max-content;position:sticky;top:16px;box-shadow:var(--shadow)}
+.aside-title{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.14em;margin:3px 8px 12px}
+.navbtn{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:var(--ink2);font-weight:650;cursor:pointer;margin:2px 0;font-size:15px}
+.navbtn:hover,.navbtn.active{background:var(--soft);color:var(--red)}
+.navbtn span{display:inline-block;width:24px;color:var(--red)}
+main{min-width:0}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:17px}
+.search{flex:1;min-width:220px;position:relative}.search input{width:100%;padding:13px 15px 13px 42px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;outline:none}.search input:focus{border-color:var(--red);box-shadow:0 0 0 3px #b5122b16}.search:before{content:"⌕";position:absolute;left:15px;top:7px;font-size:24px;color:#888}
+select,.toggle{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);font:inherit;color:var(--ink2)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:20px 2px 14px}.section-head h2{font-size:29px;letter-spacing:-.03em;margin:0}.section-head p{color:var(--muted);margin:4px 0 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px rgba(30,20,25,.035)}
+.card h3{margin:0 0 8px;font-size:19px}.card .sub{font-size:14px;color:var(--muted);margin-bottom:13px}
+.guide-entry{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .15s,border-color .15s}.guide-entry:hover{border-color:var(--red);transform:translateY(-2px)}.open-guide{display:inline-block;color:var(--red);font-weight:800;margin-top:8px}.back-guide{border:0;background:transparent;color:var(--red);font:inherit;font-weight:800;cursor:pointer;padding:4px 0 12px}.script-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.script{background:var(--script);border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}.script .label{font-size:12px;letter-spacing:.12em;font-weight:850;color:var(--red);margin-bottom:6px}.script p{margin:0;font-size:17px;line-height:1.7}
+.note{border-left:3px solid var(--red);background:var(--soft);padding:14px 16px;border-radius:0 10px 10px 0;font-size:15px;margin-top:13px}.steps{display:grid;gap:10px}.step{display:flex;gap:13px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.num{width:30px;height:30px;flex:none;border-radius:9px;background:var(--soft);color:var(--red);font-weight:900;display:grid;place-items:center}.step strong{display:block;margin-bottom:4px;font-size:17px}.step p{margin:0;color:var(--muted);font-size:16px}
+.empty{display:none;background:var(--card);border:1px dashed #ddd;border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:#8a8a92;font-size:11px;margin-top:26px}
+@media(max-width:850px){.shell{grid-template-columns:1fr}aside{position:static}.navlist{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}.cards{grid-template-columns:1fr}}
+@media(max-width:520px){.script-grid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{font-size:10px}.hero{margin-top:24px}}
+</style></head>
+<body>
+<header><div class="themes" role="group" aria-label="Theme"><span>THEME</span><button type="button" data-th="red" style="background:#c51b37" title="Freenow red" aria-label="Freenow red" aria-pressed="true"></button><button type="button" data-th="ocean" style="background:#0b5cad" title="Ocean blue" aria-label="Ocean blue" aria-pressed="false"></button><button type="button" data-th="forest" style="background:#1b7a4a" title="Forest green" aria-label="Forest green" aria-pressed="false"></button><button type="button" data-th="violet" style="background:#6a3fb5" title="Violet" aria-label="Violet" aria-pressed="false"></button><button type="button" data-th="dark" style="background:#1f1c28" title="Dark" aria-label="Dark" aria-pressed="false"></button></div><div class="top"><div class="brand">FREENOW DISPATCHER<small>SPAIN &amp; IRELAND</small></div><div class="pill">SPAIN &amp; IRELAND</div></div></header>
+<div class="shell">
+<aside><div class="aside-title">MAIN MENU</div><div class="navlist" id="nav">
+<button class="navbtn active" data-target="overview"><span>⌂</span> Overview</button>
+<button class="navbtn" data-target="booking-index"><span>01</span> Booking &amp; Requests</button>
+</div><div class="note"><strong>Golden rule</strong><br>Only confirm a cancellation, dispatch, driver assignment or ETA after the system confirms it.</div></aside>
+<main>
+<div class="toolbar"><div class="search"><input id="search" placeholder="Search scripts, phrases or scenarios…"></div><select id="market" aria-label="Market"><option value="all">All markets</option><option value="ireland">Ireland</option><option value="spain">Spain</option></select><select id="language" aria-label="Language"><option value="both">English + Español</option><option value="en">English only</option><option value="es">Español only</option></select></div>
+<section id="overview" class="content-section">
+<div class="section-head"><div><h2>Overview</h2><p>Your guide library for FREENOW Dispatcher Spain &amp; Ireland.</p></div></div>
+<div class="cards"><button class="card guide-entry" type="button" data-target="booking-index"><h3>📘 Booking &amp; Requests</h3><div class="sub">GUIDE 01 · Spain &amp; Ireland</div><p>Open this guide to view the six customer booking and request cases.</p><span class="open-guide">Open guide →</span></button></div>
+<div class="section-head" style="margin-top:26px"><div><h2 style="font-size:22px">Booking &amp; Requests · Main cases</h2><p>Open a case directly from here.</p></div></div>
+<div class="cards case-cards">
+<button class="card guide-entry" type="button" data-target="standard"><h3>01 · Standard booking</h3><p>Driver available — collect trip details and confirm the booking.</p><span class="open-guide">Open case →</span></button>
+<button class="card guide-entry" type="button" data-target="searching"><h3>02 · No driver available — keep searching</h3><p>Continue the search and explain the next steps to the customer.</p><span class="open-guide">Open case →</span></button>
+<button class="card guide-entry" type="button" data-target="notfound"><h3>03 · No driver found</h3><p>Update the customer and suggest booking through the app.</p><span class="open-guide">Open case →</span></button>
+<button class="card guide-entry" type="button" data-target="madrid"><h3>04 · Madrid — assign a driver</h3><p>Check the available drivers list and assign when possible.</p><span class="open-guide">Open case →</span></button>
+<button class="card guide-entry" type="button" data-target="specific"><h3>05 · Customer requests a specific driver</h3><p>Follow the market-specific driver request procedure.</p><span class="open-guide">Open case →</span></button>
+<button class="card guide-entry" type="button" data-target="destination"><h3>06 · Destination change</h3><p>Explain the impact and get the customer's consent before action.</p><span class="open-guide">Open case →</span></button>
+</div>
+</section>
+<section id="booking-index" class="content-section" style="display:none">
+<div class="section-head"><div><h2>Booking &amp; Requests</h2><p>GUIDE 01 · Select one of the six cases to open its call scripts and handling steps.</p></div></div>
+<div class="cards case-cards">
+<button class="card guide-entry" type="button" data-target="standard"><h3>01 · Standard booking</h3><p>Driver available — collect trip details and confirm the booking.</p><span class="open-guide">Open case →</span></button>
+<button class="card guide-entry" type="button" data-target="searching"><h3>02 · No driver available — keep searching</h3><p>Continue the search and explain the next steps to the customer.</p><span class="open-guide">Open case →</span></button>
+<button class="card guide-entry" type="button" data-target="notfound"><h3>03 · No driver found</h3><p>Update the customer and suggest booking through the app.</p><span class="open-guide">Open case →</span></button>
+<button class="card guide-entry" type="button" data-target="madrid"><h3>04 · Madrid — assign a driver</h3><p>Check the available drivers list and assign when possible.</p><span class="open-guide">Open case →</span></button>
+<button class="card guide-entry" type="button" data-target="specific"><h3>05 · Customer requests a specific driver</h3><p>Follow the market-specific driver request procedure.</p><span class="open-guide">Open case →</span></button>
+<button class="card guide-entry" type="button" data-target="destination"><h3>06 · Destination change</h3><p>Explain the impact and get the customer's consent before action.</p><span class="open-guide">Open case →</span></button>
+</div>
+</section>
+<section id="standard" class="content-section">
+<button class="back-guide" type="button" data-target="booking-index">← Back to all 6 cases</button>
+<div class="section-head"><div><h2>01 · Standard booking</h2><p>Driver available · English & Español</p></div></div>
+<div class="cards">
+<article class="card searchable"><h3>Opening</h3><div class="script-grid">
+<div class="script en"><div class="label">ENGLISH</div><p>“Thank you for calling FREENOW. This is [your name]. May I have your name, please?”<br></p></div>
+<div class="script es"><div class="label">ESPAÑOL</div><p>“Gracias por llamar a FREENOW. Le habla [su nombre]. ¿Me podría decir su nombre, por favor?”<br></p></div></div></article>
+<article class="card searchable"><h3>Pickup location</h3><div class="script-grid">
+<div class="script en"><div class="label">ENGLISH</div><p>“Thank you. What's your pickup location, please?”<br></p></div>
+<div class="script es"><div class="label">ESPAÑOL</div><p>“Gracias. ¿Cuál es su punto de recogida?”<br></p></div></div></article>
+<article class="card searchable"><h3>Destination</h3><div class="script-grid">
+<div class="script en"><div class="label">ENGLISH</div><p>“And what's your destination?”<br></p></div>
+<div class="script es"><div class="label">ESPAÑOL</div><p>“¿Y cuál es su destino?”<br></p></div></div></article>
+<article class="card searchable"><h3>Driver confirmation</h3><div class="script-grid">
+<div class="script en"><div class="label">ENGLISH</div><p>“Your driver will be there in approximately [confirmed ETA].”<br></p></div>
+<div class="script es"><div class="label">ESPAÑOL</div><p>“Su conductor llegará en aproximadamente [hora estimada confirmada].”<br></p></div></div><div class="note">Use an ETA only after checking the system.</div></article>
+<article class="card searchable"><h3>Closing</h3><div class="script-grid">
+<div class="script en"><div class="label">ENGLISH</div><p>“Thank you for calling FREENOW. Have a nice day!”<br></p></div>
+<div class="script es"><div class="label">ESPAÑOL</div><p>“Gracias por llamar a FREENOW. ¡Que tenga un buen día!”<br></p></div></div></article>
+</div></section>
+<section id="searching" class="content-section">
+<button class="back-guide" type="button" data-target="booking-index">← Back to all 6 cases</button>
+<div class="section-head"><div><h2>02 · No driver available — keep searching</h2><p>English & Español · Explain the search and next steps</p></div></div>
+<div class="cards">
+<article class="card searchable"><h3>Explain the search</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“Unfortunately, there are currently no drivers available in your area. However, I will keep searching for another five minutes.”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Lamentablemente, ahora mismo no hay conductores disponibles en su zona. Sin embargo, voy a seguir buscando durante cinco minutos más.”<br></p></div></div></article>
+<article class="card searchable"><h3>If a driver is found</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“If I find an available driver for you, you will automatically receive a confirmation notification.”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Si encuentro un conductor disponible para usted, recibirá automáticamente una notificación de confirmación.”<br></p></div></div></article>
+<article class="card searchable"><h3>If no driver is found</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“If I'm unable to find a driver, I will call you back to let you know.”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Si no consigo encontrar ningún conductor, le llamaré para informarle.”<br></p></div></div></article>
+<article class="card searchable"><h3>Closing</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“Thank you for your patience. Have a nice day!”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Muchas gracias por su paciencia. ¡Que tenga un buen día!”<br></p></div></div></article>
+</div></section>
+<section id="notfound" class="content-section">
+<button class="back-guide" type="button" data-target="booking-index">← Back to all 6 cases</button>
+<div class="section-head"><div><h2>03 · No driver found — suggest the app</h2><p>Callback script · English & Español</p></div></div>
+<div class="cards">
+<article class="card searchable"><h3>Callback / update the customer</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“Hello, this is [your name] calling from FREENOW. I'm calling to update you on your ride request.”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Hola, le llamo de FREENOW. Soy [su nombre]. Le llamo para informarle sobre su solicitud de viaje.”<br></p></div></div></article>
+<article class="card searchable"><h3>Explain the result</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“Unfortunately, I haven't been able to find an available driver for your trip.”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Lamentablemente, no he podido encontrar ningún conductor disponible para su viaje.”<br></p></div></div></article>
+<article class="card searchable"><h3>Offer an alternative</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“As an alternative, you can try booking a ride directly through the FREENOW app. The app will show you the available options.”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Como alternativa, puede intentar reservar un viaje directamente desde la aplicación de FREENOW. Allí podrá consultar las opciones disponibles.”<br></p></div></div></article>
+<article class="card searchable"><h3>Closing</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“I'm sorry for the inconvenience, and thank you for your understanding.”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Lamento las molestias y le agradezco su comprensión.”<br></p></div></div></article>
+</div></section>
+<section id="madrid" class="content-section">
+<button class="back-guide" type="button" data-target="booking-index">← Back to all 6 cases</button>
+<div class="section-head"><div><h2>04 · Madrid market — assign a driver</h2><p>Spain · Spanish operator script</p></div></div>
+<div class="cards"><article class="card searchable"><h3>Explain the procedure</h3><div class="script es"><div class="label">ESPAÑOL</div><p>“En Madrid, puedo consultar la lista de conductores disponibles para comprobar si puedo asignarle uno para su viaje.”<br></p></div></article>
+<article class="card searchable"><h3>If a driver can be assigned</h3><div class="script es"><div class="label">ESPAÑOL</div><p>“He encontrado un conductor disponible y se lo he asignado para su viaje. Recibirá la confirmación del viaje y la hora estimada de llegada.”<br></p></div></article>
+<article class="card searchable"><h3>If no driver can be assigned</h3><div class="script es"><div class="label">ESPAÑOL</div><p>“En este momento, no puedo asignarle un conductor disponible. Puedo seguir comprobando la disponibilidad e informarle cuando tenga novedades.”<br></p></div><div class="note">Use the assignment confirmation only after the driver has actually been assigned in the system.</div></article></div>
+</section>
+<section id="specific" class="content-section">
+<button class="back-guide" type="button" data-target="booking-index">← Back to all 6 cases</button>
+<div class="section-head"><div><h2>05 · Customer requests a specific driver</h2><p>Market-specific handling · English & Español</p></div></div>
+<div class="cards"><article class="card searchable"><h3>Madrid · Wheelchair accessibility</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“For Madrid Wheelchair trips, I can check the available drivers list to see whether your requested driver is available. If they are available, I can assign them to your ride.”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Para los viajes con servicio de silla de ruedas en Madrid, puedo consultar la lista de conductores disponibles para comprobar si está disponible el conductor que solicita. Si está disponible, puedo asignárselo para su viaje.”<br></p></div></div></article>
+<article class="card searchable"><h3>All other markets</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“I am afraid requesting a specific driver is not available in this market. However, I can place your booking now, and a driver will be assigned based on availability.”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Lo siento, pero en este mercado no es posible solicitar un conductor específico. Sin embargo, puedo realizar la reserva ahora y se le asignará un conductor según la disponibilidad.”<br></p></div></div></article></div>
+</section>
+<section id="destination" class="content-section">
+<button class="back-guide" type="button" data-target="booking-index">← Back to all 6 cases</button>
+<div class="section-head"><div><h2>06 · Destination change</h2><p>Driver already dispatched · English & Español</p></div></div>
+<div class="steps">
+<div class="step"><div class="num">01</div><div><strong>Acknowledge the request</strong><p>Confirm you can help. EN: “Absolutely, I can help you change your destination.” ES: “Por supuesto, puedo ayudarle a cambiar su destino.”</p></div></div>
+<div class="step"><div class="num">02</div><div><strong>Explain the impact</strong><p>Because the driver is already on the way, changing the destination cancels the current trip and requires a new dispatch.</p></div></div>
+<div class="step"><div class="num">03</div><div><strong>Request confirmation</strong><p>EN: “Would that be okay with you? If you confirm, I'll cancel the current trip and arrange a new one for you.”</p><p>ES: “¿Le parece bien? Si me lo confirma, cancelaré el viaje actual y solicitaré uno nuevo para usted.”</p></div></div>
+<div class="step"><div class="num">04</div><div><strong>Execute after system confirmation</strong><p>Only confirm cancellation, dispatch, driver assignment or ETA after the system confirms the action is complete.</p></div></div>
+</div>
+<div class="cards" style="margin-top:14px">
+<article class="card searchable"><h3>Confirm the new trip</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“Thank you for confirming. I've cancelled the previous trip and dispatched a new trip for you with your updated destination.”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Muchas gracias por confirmarlo. He cancelado el viaje anterior y he solicitado un nuevo viaje con su destino actualizado.”<br></p></div></div></article>
+<article class="card searchable"><h3>Give the new ETA</h3><div class="script-grid"><div class="script en"><div class="label">ENGLISH</div><p>“Your new driver is expected to arrive in approximately [confirmed ETA].”<br></p></div><div class="script es"><div class="label">ESPAÑOL</div><p>“Su nuevo conductor llegará en aproximadamente [hora estimada confirmada].”<br></p></div></div></article>
+</div><div class="note">Do not use the confirmation wording until the system confirms the cancellation and new dispatch.</div>
+</section>
+<section id="best" class="content-section">
+<button class="back-guide" type="button" data-target="booking-index">← Back to Booking &amp; Requests</button>
+<div class="section-head"><div><h2>Dispatcher best practices</h2><p>Small habits that prevent cancellations and build trust.</p></div></div>
+<div class="cards">
+<div class="card"><h3>01 · Confirm identity</h3><p>Verify the passenger's name before proceeding, and read back pickup and destination exactly to prevent mismatches.</p></div>
+<div class="card"><h3>02 · Use the FREENOW dashboard</h3><p>Monitor live driver locations, trip status and system confirmations before communicating any ETA.</p></div>
+<div class="card"><h3>03 · Leverage the Marketplace</h3><p>When the internal fleet is full, route demand through the wider FREENOW network to reduce wait times.</p></div>
+<div class="card"><h3>04 · Customer first</h3><p>Be proactive: offer app-booking guidance, give clear ETAs and make timely callbacks when needed.</p></div>
+</div><div class="note"><strong>Golden rule:</strong> Never confirm a cancellation, dispatch, driver assignment or ETA until the system does.</div>
+</section>
+<div class="empty" id="empty">No matching guide content found. Try another keyword.</div>
+<footer>FREENOW DISPATCHER SPAIN &amp; IRELAND · GUIDE 01 · BOOKING &amp; REQUESTS</footer>
+</main></div>
+<script>
+const navButtons=[...document.querySelectorAll('.navbtn')],sections=[...document.querySelectorAll('.content-section')];
+function showSection(id){sections.forEach(s=>s.style.display=s.id===id?'block':'none');navButtons.forEach(b=>b.classList.toggle('active',id==='overview'?b.dataset.target==='overview':b.dataset.target==='booking-index'));document.getElementById('search').value='';applyFilters();window.scrollTo({top:0,behavior:'smooth'});}
+navButtons.forEach(b=>b.addEventListener('click',()=>showSection(b.dataset.target)));
+document.querySelectorAll('[data-target]').forEach(b=>{if(!b.classList.contains('navbtn'))b.addEventListener('click',()=>showSection(b.dataset.target));});
+function applyFilters(){const q=document.getElementById('search').value.toLowerCase(),lang=document.getElementById('language').value;let count=0;
+document.querySelectorAll('.content-section').forEach(sec=>{if(sec.style.display==='none')return;sec.querySelectorAll('.searchable').forEach(card=>{const match=card.innerText.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)count++;});});
+document.querySelectorAll('.script.en').forEach(el=>el.style.display=lang==='es'?'none':'');document.querySelectorAll('.script.es').forEach(el=>el.style.display=lang==='en'?'none':'');
+document.getElementById('empty').style.display=(q&&count===0)?'block':'none';}
+document.getElementById('search').addEventListener('input',applyFilters);document.getElementById('language').addEventListener('change',applyFilters);
+document.getElementById('market').addEventListener('change',e=>{const v=e.target.value;document.querySelectorAll('[data-market]').forEach(el=>el.style.display=(v==='all'||el.dataset.market===v)?'':'none');});
+sections.forEach(s=>s.style.display=s.id==='overview'?'block':'none');
+function setTheme(th){document.documentElement.dataset.theme=th==='red'?'':th;document.querySelectorAll('.themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===th));try{localStorage.setItem('fn-theme',th)}catch(e){}}
+document.querySelectorAll('.themes button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.th)));
+try{const s=localStorage.getItem('fn-theme');if(s&&s!=='red')setTheme(s)}catch(e){}
+</script></body></html>
